@@ -26,8 +26,8 @@
 	"d1_databases": [
 		{
 			"binding": "spotprice_db",
-			"database_name": "spotprice-db",
-			"database_id": "7adf106e-6d79-4282-9847-a74873174207"
+			"database_name": "spotprice",
+			"database_id": "90363b18-3dba-4d43-985a-a7ea3b6df826"
 		}
 	],
 	"triggers": {
