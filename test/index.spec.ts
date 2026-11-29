@@ -15,10 +15,10 @@ const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
 describe("SpotPrice worker", () => {
 	beforeAll(async () => {
-		await env.spotprice_db.exec(
+		await env.DB.exec(
 			"CREATE TABLE IF NOT EXISTS spot_prices (id INTEGER PRIMARY KEY AUTOINCREMENT, item_name TEXT NOT NULL, item_group TEXT NOT NULL, session_average REAL NOT NULL, session_high REAL, session_low REAL, session_change TEXT, ref_time TEXT NOT NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP);"
 		);
-		await env.spotprice_db.exec(
+		await env.DB.exec(
 			"CREATE UNIQUE INDEX IF NOT EXISTS idx_item_time ON spot_prices (item_name, ref_time);"
 		);
 	});
@@ -97,7 +97,7 @@ describe("SpotPrice worker", () => {
 		const scheduled = createScheduledController();
 		const ctx = createExecutionContext();
 		const send = vi.fn().mockResolvedValue({ id: "msg-1" });
-		const saveSpy = vi.spyOn(env.spotprice_db, "batch");
+		const saveSpy = vi.spyOn(env.DB, "batch");
 		vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("<html>broken</html>"));
 
 		await worker.scheduled(
@@ -124,7 +124,7 @@ describe("SpotPrice worker", () => {
 		const scheduled = createScheduledController();
 		const ctx = createExecutionContext();
 		const send = vi.fn().mockResolvedValue({ id: "msg-1" });
-		const batchSpy = vi.spyOn(env.spotprice_db, "batch");
+		const batchSpy = vi.spyOn(env.DB, "batch");
 		vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(createValidHtml()));
 
 		await worker.scheduled(

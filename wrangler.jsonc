@@ -25,9 +25,9 @@
 	],
 	"d1_databases": [
 		{
-			"binding": "spotprice_db",
-			"database_name": "spotprice",
-			"database_id": "90363b18-3dba-4d43-985a-a7ea3b6df826"
+			"binding": "DB",
+			"database_name": "sportprice",
+			"database_id": "8e39f962-8e14-4b1d-a77e-c19a7037c681"
 		}
 	],
 	"triggers": {
